@@ -32,14 +32,29 @@ server.use(rateLimiter.middleware());
 // 2. Gateway Internal Management Routes
 server.use('/gateway', gatewayRoutes);
 
-// Health & Metrics
-server.get('/health', (req, res) => {
-  res.success({
-    status: ServiceStatus.HEALTHY,
-    service: SERVICE_NAME,
-    uptime: process.uptime(),
-    memoryMb: Math.round(process.memoryUsage().heapUsed / (1024 * 1024))
-  });
+const HealthManager = require('../../shared/resilience/health-manager');
+const healthManager = new HealthManager(SERVICE_NAME, { version: '1.4.2' });
+healthManager.registerReadinessCheck('routing-engine', () => routingEngine.getAllRoutes().length > 0);
+healthManager.registerShutdownHook('discovery-deregister', () => discoveryClient.deregister());
+healthManager.registerShutdownHook('server-close', () => server.close());
+
+// Health & Diagnostics Probes
+server.get('/health', async (req, res) => {
+  res.success(await healthManager.checkLiveness());
+});
+
+server.get('/healthz', async (req, res) => {
+  const result = await healthManager.checkLiveness();
+  res.status(result.status === 'UP' ? 200 : 503).json(result);
+});
+
+server.get('/readyz', async (req, res) => {
+  const result = await healthManager.checkReadiness();
+  res.status(result.status === 'READY' ? 200 : 503).json(result);
+});
+
+server.get('/health/deep', async (req, res) => {
+  res.success(await healthManager.checkDeepDiagnostics());
 });
 
 server.get('/metrics', (req, res) => {

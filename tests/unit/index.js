@@ -26,6 +26,7 @@ require('./anomaly-detection.test');
 require('./metrics.test');
 require('./security.test');
 require('./message-queue.test');
+require('./health-manager.test');
 
 if (require.main === module) {
   runAllSuites().then(res => {
