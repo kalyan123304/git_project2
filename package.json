@@ -20,10 +20,10 @@
     "test:load": "node tests/load/index.js",
     "test:system": "node tests/system/index.js",
     "loc": "node scripts/count-loc.js",
-    "load-test": "node scripts/run-load-test.js"
+    "load-test": "node scripts/run-load-test.js",
+    "build": "echo \"No build step configured; use npm start\"",
+    "docker:build": "docker build -t nexusdist ."
   },
-
-  "build": "echo \"No build step configured; use npm start\"",
   "keywords": [
     "distributed-systems",
     "microservices",
