@@ -37,3 +37,4 @@ npm test
 ### Notes
 
 - This repository should include Git history before packaging. Initialize git and create meaningful commits and PRs prior to submitting ZIP archives.
+Additional docs.
