@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring & Metrics – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/monitoring.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li class="active"><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+      <div class="nav-section-title">ADMINISTRATION</div>
+      <ul>
+        <li><a href="users.html"><i class="nav-icon">👥</i> <span>User Management</span></a></li>
+        <li><a href="alerts.html"><i class="nav-icon">🚨</i> <span>Alerts & Incidents</span></a></li>
+        <li><a href="settings.html"><i class="nav-icon">⚙️</i> <span>Cluster Settings</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Live Monitoring & Telemetry</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-secondary btn-sm" id="btn-view-prometheus">📊 Prometheus Scrape</button>
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Live Gauges Ribbon -->
+      <section class="monitoring-gauges-grid">
+        <div class="card gauge-card">
+          <span class="gauge-lbl">Cluster CPU</span>
+          <h2 id="gauge-cpu-val">18%</h2>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill fill-primary" style="width: 18%"></div></div>
+        </div>
+        <div class="card gauge-card">
+          <span class="gauge-lbl">Heap Memory</span>
+          <h2 id="gauge-mem-val">124 MB</h2>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill fill-info" style="width: 32%"></div></div>
+        </div>
+        <div class="card gauge-card">
+          <span class="gauge-lbl">Throughput</span>
+          <h2 id="gauge-rps-val">1,450 req/s</h2>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill fill-success" style="width: 65%"></div></div>
+        </div>
+        <div class="card gauge-card">
+          <span class="gauge-lbl">P95 Latency</span>
+          <h2 id="gauge-lat-val">12.4 ms</h2>
+          <div class="gauge-bar-bg"><div class="gauge-bar-fill fill-warning" style="width: 25%"></div></div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="monitoring-charts-column">
+        <div class="card chart-large-card">
+          <div class="card-header-flex">
+            <h3>Live Cluster Throughput Stream (Requests / Second)</h3>
+            <span class="badge badge-primary">2s Polling Rate</span>
+          </div>
+          <div class="canvas-container-lg">
+            <canvas id="chart-rps-stream"></canvas>
+          </div>
+        </div>
+
+        <div class="charts-duo-grid">
+          <div class="card flex-1">
+            <div class="card-header-flex">
+              <h3>CPU Utilization (%)</h3>
+              <span class="badge badge-healthy">Optimal</span>
+            </div>
+            <div class="canvas-container">
+              <canvas id="chart-cpu-stream"></canvas>
+            </div>
+          </div>
+
+          <div class="card flex-1">
+            <div class="card-header-flex">
+              <h3>Latency Percentiles (P50, P95, P99 ms)</h3>
+              <span class="badge badge-info">Multi-series</span>
+            </div>
+            <div class="canvas-container">
+              <canvas id="chart-latency-stream"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Prometheus Modal -->
+  <div id="prometheus-modal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg animate-slide-up">
+      <div class="modal-header">
+        <h3>Prometheus Metrics Scrape Output</h3>
+        <button class="modal-close" onclick="App.closeModal('prometheus-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-block" id="prometheus-modal-body">Fetching scrape metrics...</pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="App.closeModal('prometheus-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexusdist-task-service
+  namespace: nexusdist
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nexusdist-task-service
+  template:
+    metadata:
+      labels:
+        app: nexusdist-task-service
+    spec:
+      containers:
+        - name: task-service
+          image: nexusdist/task-service:v1.4.2
+          ports:
+            - containerPort: 3003
+          envFrom:
+            - configMapRef:
+                name: nexusdist-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexusdist-monitoring-service
+  namespace: nexusdist
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexusdist-monitoring-service
+  template:
+    metadata:
+      labels:
+        app: nexusdist-monitoring-service
+    spec:
+      containers:
+        - name: monitoring-service
+          image: nexusdist/monitoring-service:v1.4.2
+          ports:
+            - containerPort: 3006
+          envFrom:
+            - configMapRef:
+                name: nexusdist-config

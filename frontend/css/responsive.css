@@ -1,0 +1,85 @@
+/**
+ * NEXUSDIST - Responsive Breakpoints (320px to 1920px+)
+ */
+
+/* Mobile Devices (320px to 767px) */
+@media (max-width: 767px) {
+  .app-sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+  }
+
+  .app-sidebar.mobile-open {
+    left: 0;
+  }
+
+  .search-bar {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-row-3col {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-header-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .page-container {
+    padding: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* Tablet Devices (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-sidebar {
+    width: var(--sidebar-collapsed-width);
+  }
+
+  .sidebar-nav .nav-item span,
+  .sidebar-nav .nav-section-title,
+  .brand-logo span,
+  .user-info-mini {
+    display: none;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-row-3col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-header-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Large Screens & Ultra-Wide (1440px to 1920px+) */
+@media (min-width: 1920px) {
+  .stats-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 3fr 1fr;
+  }
+}

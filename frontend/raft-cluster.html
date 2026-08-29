@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Raft Consensus Cluster</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item active"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Raft Distributed Consensus Simulator</h1>
+          <p class="header-subtitle">Interactive 5-node cluster visualizing Leader Elections, Log Replication, Heartbeats, and Network Partitions</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-propose-entry" class="btn btn-primary">➕ Propose Log Entry</button>
+          <button id="btn-trigger-election" class="btn btn-warning">⚡ Force Election</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- 5-Node Cluster Grid -->
+        <div class="grid-cards-5 mb-4" id="raft-nodes-container" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+          <!-- Node 1 (Leader) -->
+          <div class="card card-cyber node-card" id="raft-card-1">
+            <div class="card-header flex-between">
+              <h4>Node 1</h4>
+              <span class="badge badge-warning" id="role-node-1">LEADER</span>
+            </div>
+            <div class="card-body">
+              <p>Term: <b id="term-node-1">3</b></p>
+              <p>Commit: <b id="commit-node-1">12</b></p>
+              <p>Logs: <b id="logs-node-1">12 entries</b></p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-kill" data-node="1">Kill Node</button>
+            </div>
+          </div>
+
+          <!-- Node 2 (Follower) -->
+          <div class="card node-card" id="raft-card-2">
+            <div class="card-header flex-between">
+              <h4>Node 2</h4>
+              <span class="badge badge-info" id="role-node-2">FOLLOWER</span>
+            </div>
+            <div class="card-body">
+              <p>Term: <b id="term-node-2">3</b></p>
+              <p>Commit: <b id="commit-node-2">12</b></p>
+              <p>Logs: <b id="logs-node-2">12 entries</b></p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-kill" data-node="2">Kill Node</button>
+            </div>
+          </div>
+
+          <!-- Node 3 (Follower) -->
+          <div class="card node-card" id="raft-card-3">
+            <div class="card-header flex-between">
+              <h4>Node 3</h4>
+              <span class="badge badge-info" id="role-node-3">FOLLOWER</span>
+            </div>
+            <div class="card-body">
+              <p>Term: <b id="term-node-3">3</b></p>
+              <p>Commit: <b id="commit-node-3">12</b></p>
+              <p>Logs: <b id="logs-node-3">12 entries</b></p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-kill" data-node="3">Kill Node</button>
+            </div>
+          </div>
+
+          <!-- Node 4 (Follower) -->
+          <div class="card node-card" id="raft-card-4">
+            <div class="card-header flex-between">
+              <h4>Node 4</h4>
+              <span class="badge badge-info" id="role-node-4">FOLLOWER</span>
+            </div>
+            <div class="card-body">
+              <p>Term: <b id="term-node-4">3</b></p>
+              <p>Commit: <b id="commit-node-4">12</b></p>
+              <p>Logs: <b id="logs-node-4">12 entries</b></p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-kill" data-node="4">Kill Node</button>
+            </div>
+          </div>
+
+          <!-- Node 5 (Follower) -->
+          <div class="card node-card" id="raft-card-5">
+            <div class="card-header flex-between">
+              <h4>Node 5</h4>
+              <span class="badge badge-info" id="role-node-5">FOLLOWER</span>
+            </div>
+            <div class="card-body">
+              <p>Term: <b id="term-node-5">3</b></p>
+              <p>Commit: <b id="commit-node-5">12</b></p>
+              <p>Logs: <b id="logs-node-5">12 entries</b></p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-kill" data-node="5">Kill Node</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consensus RPC Traffic Stream -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Live RPC Packet Stream</h3>
+            <span class="badge badge-success">Quorum 3/5 Stable</span>
+          </div>
+          <div class="card-body p-0">
+            <div id="rpc-stream-log" style="height: 240px; overflow-y: auto; padding: 14px; font-family: monospace; font-size: 12px; background: #0b0f19;">
+              <!-- Dynamic RPC events -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/raft-visualizer.js"></script>
+</body>
+</html>

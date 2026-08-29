@@ -1,0 +1,40 @@
+{
+  "name": "nexusdist",
+  "version": "1.0.0",
+  "description": "NEXUSDIST – Enterprise Distributed Systems Simulation and Management Platform",
+  "main": "services/api-gateway/server.js",
+  "scripts": {
+    "start": "node scripts/start-all.js",
+    "start:gateway": "node services/api-gateway/server.js",
+    "start:auth": "node services/auth-service/server.js",
+    "start:user": "node services/user-service/server.js",
+    "start:task": "node services/task-service/server.js",
+    "start:notification": "node services/notification-service/server.js",
+    "start:analytics": "node services/analytics-service/server.js",
+    "start:monitoring": "node services/monitoring-service/server.js",
+    "seed": "node scripts/seed-database.js",
+    "test": "node scripts/run-tests.js",
+    "test:unit": "node tests/unit/index.js",
+    "test:integration": "node tests/integration/index.js",
+    "test:chaos": "node tests/chaos/index.js",
+    "test:load": "node tests/load/index.js",
+    "test:system": "node tests/system/index.js",
+    "loc": "node scripts/count-loc.js",
+    "load-test": "node scripts/run-load-test.js"
+  },
+  "keywords": [
+    "distributed-systems",
+    "microservices",
+    "circuit-breaker",
+    "load-balancer",
+    "message-queues",
+    "distributed-tracing",
+    "simulation",
+    "orchestration",
+    "monitoring",
+    "chaos-engineering"
+  ],
+  "author": "NEXUSDIST Team",
+  "private": true,
+  "license": "UNLICENSED"
+}

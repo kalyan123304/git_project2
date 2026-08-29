@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – SQL Query Optimizer</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="stream-joins.html" class="nav-item"><span class="nav-icon">🌊</span> Stream Joins</a>
+        <a href="sharding-studio.html" class="nav-item"><span class="nav-icon">🍰</span> Sharding Studio</a>
+        <a href="coordination.html" class="nav-item"><span class="nav-icon">🚦</span> Coordination Studio</a>
+        <a href="rpc-explorer.html" class="nav-item"><span class="nav-icon">⚡</span> RPC Explorer</a>
+        <a href="canary.html" class="nav-item"><span class="nav-icon">🐤</span> Canary Rollouts</a>
+        <a href="bitcask.html" class="nav-item"><span class="nav-icon">📦</span> Bitcask Storage</a>
+        <a href="geo-mesh.html" class="nav-item"><span class="nav-icon">🌍</span> Geo Mesh</a>
+        <a href="sql-optimizer.html" class="nav-item active"><span class="nav-icon">🎯</span> SQL CBO</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Cost-Based SQL Query Optimizer (CBO) & Volcano Plan Studio</h1>
+          <p class="header-subtitle">Analyze query cost estimations, dynamic join reordering, index selection vs table scans, and physical execution plans</p>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- SQL Query Input & Cost Card -->
+        <div class="card mb-4">
+          <div class="card-header flex-between">
+            <h3>Input SQL Query</h3>
+            <span class="badge badge-info">System-R Dynamic Programming Active</span>
+          </div>
+          <div class="card-body">
+            <textarea id="cbo-sql-query" class="form-control" rows="3" style="font-family: monospace;">SELECT u.name, o.total, o.created_at FROM users u JOIN orders o ON u.id = o.user_id WHERE u.email = 'alex@example.com' AND o.total > 100;</textarea>
+            <button id="btn-optimize-sql" class="btn btn-primary mt-3">⚡ Generate Optimized Physical Execution Plan</button>
+          </div>
+        </div>
+
+        <!-- Generated Physical Plan View -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Physical Execution Plan (Volcano Iterator Pipeline)</h3>
+            <span class="badge badge-success" id="cbo-total-cost">Estimated Cost: 142.5 (98% reduction vs SeqScan)</span>
+          </div>
+          <div class="card-body">
+            <pre id="cbo-plan-output" style="background: #0f172a; color: #38bdf8; padding: 16px; border-radius: 6px; font-family: monospace; font-size: 13px; line-height: 1.6;">-> HashJoin (o.user_id = u.id)  [cost=142.5, rows=1]
+   -> IndexScan(users.idx_email)  [cost=4.2, rows=1, filter: u.email = 'alex@example.com']
+   -> SeqScan(orders)  [cost=138.3, rows=5000, filter: o.total > 100, pushdown=true]</pre>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/sql-optimizer.js"></script>
+</body>
+</html>

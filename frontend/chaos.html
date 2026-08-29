@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Chaos Engineering Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modals.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item active"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Chaos Engineering & Fault Injection Studio</h1>
+          <p class="header-subtitle">Test cluster partition tolerance, circuit breaker failovers, and auto-recovery mechanisms</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-emergency-clear" class="btn btn-danger">🛑 Emergency Clear All Faults</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Chaos Warning Banner -->
+        <div class="alert-box alert-warning mb-4">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-content">
+            <strong>Active Simulation Mode:</strong> Injecting faults simulates real distributed system failures. The circuit breakers, retries, and cluster failover mechanisms will react automatically.
+          </div>
+        </div>
+
+        <!-- Chaos Scenarios Grid -->
+        <div class="section-header">
+          <h2>Pre-Configured Chaos Scenarios</h2>
+        </div>
+
+        <div class="grid-cards-3 mb-4" id="chaos-scenarios-container">
+          <!-- Populated by JS -->
+          <div class="card card-cyber">
+            <div class="card-header">
+              <span class="badge badge-danger">LATENCY</span>
+              <h3>Cascading Upstream Latency (+1200ms)</h3>
+            </div>
+            <div class="card-body">
+              <p>Injects artificial 1.2s delay to test API Gateway circuit breaker tripping to OPEN state.</p>
+              <div class="meta-row mt-2">
+                <span>Target: <b>auth-service</b></span>
+                <span>Duration: <b>20s</b></span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-warning btn-block btn-inject" data-scenario="scen_latency_spike">Inject Latency Spike</button>
+            </div>
+          </div>
+
+          <div class="card card-cyber">
+            <div class="card-header">
+              <span class="badge badge-danger">NETWORK</span>
+              <h3>Split-Brain Network Partition</h3>
+            </div>
+            <div class="card-body">
+              <p>Partitions worker nodes into isolated network segments to verify consensus quorum recovery.</p>
+              <div class="meta-row mt-2">
+                <span>Target: <b>task-service</b></span>
+                <span>Duration: <b>15s</b></span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-warning btn-block btn-inject" data-scenario="scen_net_partition">Trigger Partition</button>
+            </div>
+          </div>
+
+          <div class="card card-cyber">
+            <div class="card-header">
+              <span class="badge badge-danger">PROCESS</span>
+              <h3>Hard Process Kill & Auto-Restart</h3>
+            </div>
+            <div class="card-body">
+              <p>Simulates sudden container OOM kill and verifies discovery deregistration and failover.</p>
+              <div class="meta-row mt-2">
+                <span>Target: <b>analytics-service</b></span>
+                <span>Restart: <b>5s</b></span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-danger btn-block btn-inject" data-scenario="scen_service_crash">Simulate Process Kill</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Fault Injection Form & Experiment History -->
+        <div class="grid-split-2">
+          <!-- Custom Fault Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Custom Fault Injection</h3>
+            </div>
+            <div class="card-body">
+              <form id="custom-fault-form">
+                <div class="form-group mb-3">
+                  <label>Target Microservice</label>
+                  <select id="fault-target-service" class="form-control">
+                    <option value="api-gateway">api-gateway (Port 4000)</option>
+                    <option value="auth-service">auth-service (Port 4001)</option>
+                    <option value="user-service">user-service (Port 4002)</option>
+                    <option value="task-service">task-service (Port 4003)</option>
+                    <option value="notification-service">notification-service (Port 4004)</option>
+                    <option value="analytics-service">analytics-service (Port 4005)</option>
+                    <option value="monitoring-service">monitoring-service (Port 4006)</option>
+                  </select>
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Fault Type</label>
+                  <select id="fault-type-select" class="form-control">
+                    <option value="LATENCY_INJECTION">Latency Delay Injection</option>
+                    <option value="PACKET_LOSS">Packet Drop Rate (10% - 50%)</option>
+                    <option value="SERVICE_KILL">Service Crash / OOM</option>
+                    <option value="NETWORK_PARTITION">Network Partition / Isolation</option>
+                  </select>
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Duration (Seconds)</label>
+                  <input type="number" id="fault-duration" class="form-control" value="15" min="3" max="120">
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-block">🚀 Launch Chaos Fault</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Experiment Logs & Reaction Metrics -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Experiment History & Resilience Reactions</h3>
+              <span id="experiment-count-badge" class="badge badge-info">0 Experiments</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+                <table class="table table-striped" id="experiment-history-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Scenario</th>
+                      <th>Target</th>
+                      <th>Status</th>
+                      <th>Reaction</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="experiment-history-tbody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/chaos-controller.js"></script>
+</body>
+</html>

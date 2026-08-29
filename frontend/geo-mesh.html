@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Global Geo-Mesh</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tables.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="stream-joins.html" class="nav-item"><span class="nav-icon">🌊</span> Stream Joins</a>
+        <a href="sharding-studio.html" class="nav-item"><span class="nav-icon">🍰</span> Sharding Studio</a>
+        <a href="coordination.html" class="nav-item"><span class="nav-icon">🚦</span> Coordination Studio</a>
+        <a href="rpc-explorer.html" class="nav-item"><span class="nav-icon">⚡</span> RPC Explorer</a>
+        <a href="canary.html" class="nav-item"><span class="nav-icon">🐤</span> Canary Rollouts</a>
+        <a href="bitcask.html" class="nav-item"><span class="nav-icon">📦</span> Bitcask Storage</a>
+        <a href="geo-mesh.html" class="nav-item active"><span class="nav-icon">🌍</span> Geo Mesh</a>
+        <a href="sql-optimizer.html" class="nav-item"><span class="nav-icon">🎯</span> SQL CBO</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Global Multi-Region Geo-Mesh & Latency Matrix</h1>
+          <p class="header-subtitle">Visualize worldwide inter-region RTT latency matrices, Floyd-Warshall shortest multi-hop paths, and cross-region replication streams</p>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Latency Matrix Table -->
+        <div class="card mb-4">
+          <div class="card-header flex-between">
+            <h3>Inter-Region RTT Latency Matrix (Milliseconds)</h3>
+            <span class="badge badge-success">5 Worldwide Hubs Connected</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered text-center" style="margin: 0; font-size: 13px;">
+                <thead>
+                  <tr>
+                    <th>From \ To</th>
+                    <th>us-east (N. Virginia)</th>
+                    <th>us-west (Oregon)</th>
+                    <th>eu-west (Frankfurt)</th>
+                    <th>ap-east (Tokyo)</th>
+                    <th>sa-east (São Paulo)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th>us-east</th><td class="text-success"><b>1 ms</b></td><td>68 ms</td><td>75 ms</td><td>190 ms</td><td>120 ms</td></tr>
+                  <tr><th>us-west</th><td>68 ms</td><td class="text-success"><b>1 ms</b></td><td>135 ms</td><td>130 ms</td><td>170 ms</td></tr>
+                  <tr><th>eu-west</th><td>75 ms</td><td>135 ms</td><td class="text-success"><b>1 ms</b></td><td>210 ms</td><td>180 ms</td></tr>
+                  <tr><th>ap-east</th><td>190 ms</td><td>130 ms</td><td>210 ms</td><td class="text-success"><b>1 ms</b></td><td>290 ms</td></tr>
+                  <tr><th>sa-east</th><td>120 ms</td><td>170 ms</td><td>180 ms</td><td>290 ms</td><td class="text-success"><b>1 ms</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shortest Path Route Calculator -->
+        <div class="grid-split-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Floyd-Warshall Anycast Route Calculator</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group mb-3">
+                <label>Origin Region</label>
+                <select id="route-src" class="form-control">
+                  <option value="us-east">us-east (N. Virginia)</option>
+                  <option value="us-west">us-west (Oregon)</option>
+                  <option value="eu-west">eu-west (Frankfurt)</option>
+                  <option value="ap-east">ap-east (Tokyo)</option>
+                  <option value="sa-east">sa-east (São Paulo)</option>
+                </select>
+              </div>
+
+              <div class="form-group mb-3">
+                <label>Destination Region</label>
+                <select id="route-dst" class="form-control">
+                  <option value="ap-east">ap-east (Tokyo)</option>
+                  <option value="us-east">us-east (N. Virginia)</option>
+                  <option value="us-west">us-west (Oregon)</option>
+                  <option value="eu-west">eu-west (Frankfurt)</option>
+                  <option value="sa-east">sa-east (São Paulo)</option>
+                </select>
+              </div>
+
+              <button id="btn-calc-route" class="btn btn-primary btn-block">⚡ Calculate Optimal Multi-Hop Route</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Optimal Multi-Hop Path</h3>
+              <span class="badge badge-info" id="route-latency-badge">190 ms RTT</span>
+            </div>
+            <div class="card-body">
+              <div id="route-display" class="p-3 bg-tertiary rounded" style="font-family: monospace; font-size: 14px;">
+                <code>us-east</code> ➔ <code>ap-east</code> (Direct Trans-Pacific Backbone)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/geo-mesh.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Enterprise Distributed Systems Simulation & Management Platform</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="landing-body">
+  <!-- Top Navigation Ribbon -->
+  <header class="landing-header">
+    <div class="landing-container header-inner">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+        <span class="badge badge-primary">v1.4.2 Enterprise</span>
+      </div>
+
+      <nav class="landing-nav">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#services" class="nav-link">Microservices</a>
+        <a href="#telemetry" class="nav-link">Live Telemetry</a>
+        <a href="dashboard.html" class="nav-link highlight-link">Console</a>
+      </nav>
+
+      <div class="header-cta-group">
+        <button class="btn btn-outline" id="theme-toggle-btn">☀️ Light</button>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+        <a href="dashboard.html" class="btn btn-primary">Launch Platform ➔</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="landing-container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-in">
+          <span class="dot-online"></span> Production-Grade Distributed Simulation Platform
+        </div>
+        <h1 class="hero-title animate-slide-up">
+          Simulate, Orchestrate & Master <br>
+          <span class="text-gradient">Enterprise Distributed Microservices</span>
+        </h1>
+        <p class="hero-description animate-slide-up">
+          NEXUSDIST is an end-to-end distributed system with real Raft consensus, vector clocks, 
+          priority message queues with DLQs, W3C distributed tracing, 3-state circuit breakers, 
+          ACID write-ahead logging databases, and real-time topology visualizers.
+        </p>
+
+        <div class="hero-actions animate-slide-up">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">Open Mission Control ➔</a>
+          <a href="network.html" class="btn btn-secondary btn-lg">Explore Topology Graph</a>
+          <a href="monitoring.html" class="btn btn-outline btn-lg">Live Metrics</a>
+        </div>
+
+        <div class="hero-stats-ribbon animate-fade-in">
+          <div class="hero-stat-item">
+            <span class="stat-num">7+</span>
+            <span class="stat-lbl">Microservices</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">ACID WAL Storage</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">W3C</span>
+            <span class="stat-lbl">Trace Context</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">&lt; 10ms</span>
+            <span class="stat-lbl">P95 Cluster Latency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Cluster Architecture Section -->
+  <section class="section-architecture" id="architecture">
+    <div class="landing-container">
+      <div class="section-header text-center">
+        <span class="section-badge">DISTRIBUTED ARCHITECTURE</span>
+        <h2>High-Availability Microservices Mesh</h2>
+        <p>Synchronous HTTP routing, asynchronous PubSub events, and consensus-driven coordination.</p>
+      </div>
+
+      <div class="architecture-grid">
+        <div class="arch-card card">
+          <div class="card-icon">⚡</div>
+          <h3>API Gateway & Reverse Proxy</h3>
+          <p>Dynamic routing engine with Round-Robin / Weighted / Least-Connections load balancing, token-bucket rate limiting, and W3C trace generation.</p>
+        </div>
+
+        <div class="arch-card card">
+          <div class="card-icon">🔐</div>
+          <h3>Authentication & RBAC</h3>
+          <p>JWT access & refresh tokens, PBKDF2 password hashing, fine-grained Role-Based Access Control, session revocation, and security audit logs.</p>
+        </div>
+
+        <div class="arch-card card">
+          <div class="card-icon">⚙️</div>
+          <h3>Distributed Task Engine</h3>
+          <p>DAG workflow orchestrator, multi-worker pool scaling (1-16 nodes), priority queues, and exponential backoff retry policies.</p>
+        </div>
+
+        <div class="arch-card card">
+          <div class="card-icon">📬</div>
+          <h3>Message Broker & DLQ</h3>
+          <p>Topic & fanout exchanges, dead-letter queue (DLQ) retry routing, causality tracking with Vector Clocks, and real-time message replay.</p>
+        </div>
+
+        <div class="arch-card card">
+          <div class="card-icon">🛡️</div>
+          <h3>Circuit Breakers & Chaos</h3>
+          <p>3-state circuit breakers (Closed, Open, Half-Open), fault injection (latency, crashes, partitions), and automatic failover self-healing.</p>
+        </div>
+
+        <div class="arch-card card">
+          <div class="card-icon">🗄️</div>
+          <h3>ACID Database with WAL</h3>
+          <p>In-memory storage engine with Write-Ahead Logging (ARIES recovery), B+ Tree & Hash indexing, and Master-Replica replication with binlogs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase -->
+  <section class="section-features" id="features">
+    <div class="landing-container">
+      <div class="section-header text-center">
+        <span class="section-badge">CORE CAPABILITIES</span>
+        <h2>Enterprise Cloud Management Features</h2>
+      </div>
+
+      <div class="features-columns">
+        <div class="feature-box card">
+          <h3>📊 Real-Time Telemetry & Monitoring</h3>
+          <p>Prometheus-compatible scrape metrics, P50/P90/P99 latency percentiles, CPU & memory gauges, and WebSocket event streaming.</p>
+          <a href="monitoring.html" class="feature-link">View Monitoring ➔</a>
+        </div>
+
+        <div class="feature-box card">
+          <h3>🕸️ Interactive Network Topology Graph</h3>
+          <p>HTML5 Canvas interactive visualizer with physics nodes, live animated packet flows, link latency monitors, and click-to-inspect tools.</p>
+          <a href="network.html" class="feature-link">Explore Network ➔</a>
+        </div>
+
+        <div class="feature-box card">
+          <h3>📜 Centralized Log Explorer & Tracing</h3>
+          <p>Multi-field log filtering, level queries, correlation IDs, and full W3C trace waterfall visualization across microservice journeys.</p>
+          <a href="logs.html" class="feature-link">Open Log Explorer ➔</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="landing-container footer-inner">
+      <div class="footer-left">
+        <div class="logo-text">NEXUS<span class="highlight">DIST</span></div>
+        <p>Enterprise Distributed Systems Simulation and Management Platform.</p>
+        <span class="copyright">© 2026 NEXUSDIST Systems. All rights reserved.</span>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="services.html">Services Catalog</a>
+          <a href="monitoring.html">Metrics</a>
+          <a href="tasks.html">Task Processing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Infrastructure</h4>
+          <a href="queues.html">Message Queues</a>
+          <a href="events.html">Event Timeline</a>
+          <a href="network.html">Network Topology</a>
+          <a href="databases.html">Databases</a>
+        </div>
+        <div class="footer-col">
+          <h4>Administration</h4>
+          <a href="users.html">User Management</a>
+          <a href="alerts.html">Alerts & Incidents</a>
+          <a href="settings.html">Cluster Settings</a>
+          <a href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

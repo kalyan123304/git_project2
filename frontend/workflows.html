@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – DAG Workflow Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item active"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Visual DAG Workflow Orchestration Studio</h1>
+          <p class="header-subtitle">Build, visualize, and execute multi-stage parallel Directed Acyclic Graphs across distributed workers</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-trigger-etl" class="btn btn-primary">🚀 Execute Distributed ETL Pipeline</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Interactive Canvas View -->
+        <div class="card mb-4">
+          <div class="card-header flex-between">
+            <h3>Workflow DAG Visualizer</h3>
+            <span class="badge badge-success" id="dag-status-badge">Ready</span>
+          </div>
+          <div class="card-body p-0">
+            <canvas id="dag-canvas" width="900" height="380" style="width: 100%; display: block; background: #0b0f19; border-radius: 0 0 8px 8px;"></canvas>
+          </div>
+        </div>
+
+        <!-- Workflow Execution History -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Workflow Execution History</h3>
+            <span id="workflow-run-count" class="badge badge-info">1 Template Active</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Run ID</th>
+                    <th>Workflow Name</th>
+                    <th>Stages</th>
+                    <th>Status</th>
+                    <th>Duration</th>
+                    <th>Started</th>
+                  </tr>
+                </thead>
+                <tbody id="workflow-history-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/workflow-studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Tendermint BFT Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item active"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="concurrency.html" class="nav-item"><span class="nav-icon">🔒</span> Concurrency Studio</a>
+        <a href="zero-trust.html" class="nav-item"><span class="nav-icon">🛡️</span> Zero-Trust Mesh</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Tendermint BFT Consensus State Machine Simulator</h1>
+          <p class="header-subtitle">Visualize Byzantine Fault Tolerant rounds, +2/3 Polka voting, locked blocks, and proof-of-stake validator sets</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-propose-block" class="btn btn-primary">📦 Propose Next Block (Height +1)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- 4-Validator BFT Topology Grid -->
+        <div class="grid-cards-4 mb-4">
+          <!-- Validator 1 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Val 1 (Proposer)</h3>
+              <span class="badge badge-warning" id="val1-step">PROPOSE</span>
+            </div>
+            <div class="card-body">
+              <p>Power: <b>35 VP (35%)</b></p>
+              <p>Height: <b id="val1-height">42</b></p>
+              <p>Locked Round: <b id="val1-locked">-1</b></p>
+            </div>
+          </div>
+
+          <!-- Validator 2 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Val 2</h3>
+              <span class="badge badge-info" id="val2-step">PREVOTE</span>
+            </div>
+            <div class="card-body">
+              <p>Power: <b>25 VP (25%)</b></p>
+              <p>Height: <b id="val2-height">42</b></p>
+              <p>Locked Round: <b id="val2-locked">-1</b></p>
+            </div>
+          </div>
+
+          <!-- Validator 3 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Val 3</h3>
+              <span class="badge badge-info" id="val3-step">PREVOTE</span>
+            </div>
+            <div class="card-body">
+              <p>Power: <b>25 VP (25%)</b></p>
+              <p>Height: <b id="val3-height">42</b></p>
+              <p>Locked Round: <b id="val3-locked">-1</b></p>
+            </div>
+          </div>
+
+          <!-- Validator 4 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Val 4</h3>
+              <span class="badge badge-info" id="val4-step">PREVOTE</span>
+            </div>
+            <div class="card-body">
+              <p>Power: <b>15 VP (15%)</b></p>
+              <p>Height: <b id="val4-height">42</b></p>
+              <p>Locked Round: <b id="val4-locked">-1</b></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BFT Consensus Progress & Blockchain Stream -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>BFT Round-Step State Progression</h3>
+            <span class="badge badge-success" id="bft-quorum-status">+2/3 Polka Quorum (85/100 VP)</span>
+          </div>
+          <div class="card-body p-0">
+            <div id="bft-round-log" style="height: 260px; overflow-y: auto; padding: 14px; font-family: monospace; font-size: 13px; background: #0b0f19;">
+              <!-- Dynamic Tendermint BFT progression events -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/tendermint-visualizer.js"></script>
+</body>
+</html>

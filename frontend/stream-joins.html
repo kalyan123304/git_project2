@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Stream Joins Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tables.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="stream-joins.html" class="nav-item active"><span class="nav-icon">🌊</span> Stream Joins</a>
+        <a href="sharding-studio.html" class="nav-item"><span class="nav-icon">🍰</span> Sharding Studio</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Streaming Interval & Temporal Join Studio</h1>
+          <p class="header-subtitle">Join dual-sided high-throughput Kafka event streams in real-time with bounded sliding time windows</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-emit-left" class="btn btn-primary">➕ Emit Order Event (Stream A)</button>
+          <button id="btn-emit-right" class="btn btn-success">➕ Emit Payment Event (Stream B)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Dual Stream Buffers Grid -->
+        <div class="grid-split-2 mb-4">
+          <!-- Stream A: Orders -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Stream A (Orders Buffer)</h3>
+              <span class="badge badge-info" id="stream-a-count">0 Events</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                <table class="table table-striped">
+                  <thead><tr><th>Order ID</th><th>Amount</th><th>Timestamp</th></tr></thead>
+                  <tbody id="stream-a-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stream B: Payments -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Stream B (Payments Buffer)</h3>
+              <span class="badge badge-success" id="stream-b-count">0 Events</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                <table class="table table-striped">
+                  <thead><tr><th>Payment ID</th><th>Match Order</th><th>Status</th></tr></thead>
+                  <tbody id="stream-b-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Joined Results Table -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Correlated Joined Stream Output [Window: ±5s]</h3>
+            <span class="badge badge-success" id="matched-count-badge">0 Matches</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Matched Key</th>
+                    <th>Order Total</th>
+                    <th>Payment Status</th>
+                    <th>Latency Δ (ms)</th>
+                    <th>Correlation Time</th>
+                  </tr>
+                </thead>
+                <tbody id="stream-join-results-tbody">
+                  <!-- Dynamic Joined rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/stream-joins.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexusdist-config
+  namespace: nexusdist
+data:
+  NODE_ENV: "production"
+  PORT_GATEWAY: "3000"
+  PORT_AUTH: "3001"
+  PORT_USER: "3002"
+  PORT_TASK: "3003"
+  PORT_NOTIFICATION: "3004"
+  PORT_ANALYTICS: "3005"
+  PORT_MONITORING: "3006"
+  SERVICE_DISCOVERY_HOST: "monitoring-service"
+  SERVICE_DISCOVERY_PORT: "3006"
+  WORKER_CONCURRENCY: "4"

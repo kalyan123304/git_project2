@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Concurrency Control Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="concurrency.html" class="nav-item active"><span class="nav-icon">🔒</span> Concurrency Studio</a>
+        <a href="zero-trust.html" class="nav-item"><span class="nav-icon">🛡️</span> Zero-Trust Mesh</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Distributed Concurrency Control & Lock Hierarchy Studio</h1>
+          <p class="header-subtitle">Interactive visualization of Hierarchical Multi-Granularity Locking (IS, IX, S, SIX, X), 2PL Deadlock Graphs, and Basic Timestamp Ordering (BTO)</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-simulate-deadlock" class="btn btn-warning">⚠️ Simulate Deadlock Conflict</button>
+          <button id="btn-release-all-locks" class="btn btn-secondary">🔓 Release All Locks</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Lock Hierarchy Tree & Compatibility Matrix -->
+        <div class="grid-split-2 mb-4">
+          <!-- Hierarchy Tree Card -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Lock Granularity Hierarchy</h3>
+              <span class="badge badge-info">Granular Protocol Active</span>
+            </div>
+            <div class="card-body">
+              <div class="tree-view" id="lock-tree-container" style="font-family: monospace; line-height: 2;">
+                <div>📦 <b>DATABASE</b> <span class="badge badge-sm badge-info" id="lock-db">IS (Tx1)</span></div>
+                <div style="padding-left: 24px;">└─ 📁 <b>TABLE: users</b> <span class="badge badge-sm badge-info" id="lock-tbl-users">IX (Tx2)</span></div>
+                <div style="padding-left: 48px;">│  ├─ 📄 Page #1 <span class="badge badge-sm badge-warning" id="lock-pg1">X (Tx2)</span></div>
+                <div style="padding-left: 48px;">│  └─ 📄 Page #2 <span class="badge badge-sm badge-success" id="lock-pg2">S (Tx1)</span></div>
+                <div style="padding-left: 24px;">└─ 📁 <b>TABLE: tasks</b> <span class="badge badge-sm badge-neutral" id="lock-tbl-tasks">FREE</span></div>
+                <div style="padding-left: 48px;">   └─ 📄 Page #1 <span class="badge badge-sm badge-neutral" id="lock-pg3">FREE</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lock Compatibility Matrix -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Lock Compatibility Matrix</h3>
+            </div>
+            <div class="card-body p-0">
+              <table class="table table-bordered text-center" style="font-size: 12px; margin: 0;">
+                <thead>
+                  <tr>
+                    <th>Held \ Req</th>
+                    <th>IS</th>
+                    <th>IX</th>
+                    <th>S</th>
+                    <th>SIX</th>
+                    <th>X</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th>IS</th><td class="text-success">✔</td><td class="text-success">✔</td><td class="text-success">✔</td><td class="text-success">✔</td><td class="text-danger">✖</td></tr>
+                  <tr><th>IX</th><td class="text-success">✔</td><td class="text-success">✔</td><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td></tr>
+                  <tr><th>S</th><td class="text-success">✔</td><td class="text-danger">✖</td><td class="text-success">✔</td><td class="text-danger">✖</td><td class="text-danger">✖</td></tr>
+                  <tr><th>SIX</th><td class="text-success">✔</td><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td></tr>
+                  <tr><th>X</th><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td><td class="text-danger">✖</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Transaction Execution Simulator -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Active Transactions & Wait-For Deadlock Graph</h3>
+            <span class="badge badge-success" id="deadlock-status-badge">No Cycles (Safe)</span>
+          </div>
+          <div class="card-body">
+            <div class="metrics-row-4 mb-3">
+              <div class="metric-card">
+                <span class="metric-label">Tx 101 Status</span>
+                <span class="metric-value text-info" id="tx-101-status">HOLDING (Page 2 S-Lock)</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Tx 102 Status</span>
+                <span class="metric-value text-warning" id="tx-102-status">HOLDING (Page 1 X-Lock)</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Lock Table Size</span>
+                <span class="metric-value" id="lock-table-size">4 Locks</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Deadlock Detector</span>
+                <span class="metric-value text-success">DFS Cycle Search</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/concurrency-studio.js"></script>
+</body>
+</html>

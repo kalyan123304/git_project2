@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Queues & DLQ – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li class="active"><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Message Broker & Queues</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary btn-sm" onclick="App.openModal('publish-msg-modal')">+ Publish Message</button>
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Broker Summary Cards -->
+      <section class="broker-stats-grid">
+        <div class="card kpi-card">
+          <span class="lbl">Active Exchanges</span>
+          <h2>4 Exchanges</h2>
+          <span class="sub text-info">Topic & Fanout</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Total Queues</span>
+          <h2>6 Queues</h2>
+          <span class="sub text-success">All healthy</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Total Published</span>
+          <h2 id="broker-total-pub">14,250 msgs</h2>
+          <span class="sub text-primary">Live PubSub stream</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Dead Letter Queue (DLQ)</span>
+          <h2 id="broker-dlq-count" class="text-warning">0 msgs</h2>
+          <span class="sub text-success">No poison messages</span>
+        </div>
+      </section>
+
+      <!-- Queues Table -->
+      <div class="card queues-card">
+        <div class="card-header-flex">
+          <h3>Configured Message Queues</h3>
+          <button class="btn btn-outline btn-xs" onclick="QueueInspector.fetchQueues()">Refresh</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Queue Name</th>
+                <th>Type</th>
+                <th>Depth</th>
+                <th>Ack Rate</th>
+                <th>Consumer Count</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queues-table-tbody">
+              <tr>
+                <td><strong>tasks.priority</strong></td>
+                <td><span class="badge badge-primary">Priority</span></td>
+                <td>14</td>
+                <td>45 msg/s</td>
+                <td>4 Workers</td>
+                <td><button class="btn btn-outline btn-xs">Purge</button></td>
+              </tr>
+              <tr>
+                <td><strong>notifications.email</strong></td>
+                <td><span class="badge badge-info">Direct</span></td>
+                <td>2</td>
+                <td>12 msg/s</td>
+                <td>2 Workers</td>
+                <td><button class="btn btn-outline btn-xs">Purge</button></td>
+              </tr>
+              <tr>
+                <td><strong>system.events.fanout</strong></td>
+                <td><span class="badge badge-primary">Fanout</span></td>
+                <td>0</td>
+                <td>180 msg/s</td>
+                <td>6 Subscribers</td>
+                <td><button class="btn btn-outline btn-xs">Purge</button></td>
+              </tr>
+              <tr>
+                <td><strong>dead_letter_queue</strong></td>
+                <td><span class="badge badge-warning">DLQ</span></td>
+                <td>0</td>
+                <td>0 msg/s</td>
+                <td>DLQ Monitor</td>
+                <td><button class="btn btn-secondary btn-xs">Replay All</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Publish Message Modal -->
+  <div id="publish-msg-modal" class="modal-backdrop">
+    <div class="modal-dialog animate-slide-up">
+      <div class="modal-header">
+        <h3>Publish Message to Exchange</h3>
+        <button class="modal-close" onclick="App.closeModal('publish-msg-modal')">×</button>
+      </div>
+      <form onsubmit="handlePublishSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Topic / Routing Key</label>
+            <input type="text" id="pub-topic-input" class="form-input" placeholder="e.g. user.created" required>
+          </div>
+          <div class="form-group">
+            <label>Payload (JSON)</label>
+            <textarea id="pub-payload-input" class="form-textarea" rows="4" placeholder='{"userId": "usr_99", "action": "SYNC"}'></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="App.closeModal('publish-msg-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/queue-inspector.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    async function handlePublishSubmit(e) {
+      e.preventDefault();
+      const topic = document.getElementById('pub-topic-input').value.trim();
+      const payloadStr = document.getElementById('pub-payload-input').value.trim();
+      try {
+        const payload = JSON.parse(payloadStr || '{}');
+        Notifications.success(`Message published to topic ${topic}`);
+        App.closeModal('publish-msg-modal');
+      } catch (err) {
+        Notifications.error('Invalid JSON payload');
+      }
+    }
+  </script>
+</body>
+</html>

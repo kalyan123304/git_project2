@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li class="active"><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <a href="services.html" class="crumb-link">Services</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active" id="detail-breadcrumb-title">Service Details</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Service Header Banner -->
+      <div class="card detail-header-card">
+        <div class="detail-header-left">
+          <div class="service-avatar-big" id="detail-avatar">🧩</div>
+          <div>
+            <div class="title-with-badge">
+              <h2 id="detail-service-name">api-gateway</h2>
+              <span class="badge badge-healthy" id="detail-status-badge">HEALTHY</span>
+            </div>
+            <p class="service-desc-text" id="detail-service-desc">Central API entry point, reverse proxy routing, rate limiting, and distributed tracing.</p>
+            <div class="detail-tags-row">
+              <span class="tag-pill" id="detail-port">Port: 3000</span>
+              <span class="tag-pill" id="detail-version">Version: 1.4.2</span>
+              <span class="tag-pill" id="detail-zone">Zone: us-east-1a</span>
+              <span class="tag-pill" id="detail-uptime">Uptime: 99.98%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-header-actions">
+          <button class="btn btn-outline btn-sm" onclick="restartCurrentService()">🔄 Restart Instance</button>
+          <button class="btn btn-danger-outline btn-sm" onclick="crashCurrentService()">💥 Inject Crash</button>
+        </div>
+      </div>
+
+      <!-- Telemetry Cards -->
+      <div class="detail-metrics-grid">
+        <div class="card metric-stat-card">
+          <span class="lbl">Throughput</span>
+          <h3 id="detail-rps">1,420 req/s</h3>
+          <span class="sub text-success">Healthy load</span>
+        </div>
+        <div class="card metric-stat-card">
+          <span class="lbl">P95 Latency</span>
+          <h3 id="detail-latency">12.4 ms</h3>
+          <span class="sub text-success">Within threshold</span>
+        </div>
+        <div class="card metric-stat-card">
+          <span class="lbl">Error Rate</span>
+          <h3 id="detail-error-rate">0.02%</h3>
+          <span class="sub text-success">0.00% 5xx errors</span>
+        </div>
+        <div class="card metric-stat-card">
+          <span class="lbl">Active Connections</span>
+          <h3 id="detail-conns">42</h3>
+          <span class="sub text-info">Connection pool ok</span>
+        </div>
+      </div>
+
+      <!-- Circuit Breaker State & Route Table -->
+      <div class="detail-columns-grid">
+        <div class="card flex-1">
+          <div class="card-header-flex">
+            <h3>Circuit Breaker State Machine</h3>
+            <span class="badge badge-success" id="cb-state-badge">CLOSED (Passing Traffic)</span>
+          </div>
+          <div class="circuit-breaker-diagram">
+            <div class="cb-state-box active" id="cb-box-closed">
+              <h4>CLOSED</h4>
+              <p>Normal operation. Requests pass freely. Failures &lt; threshold.</p>
+            </div>
+            <div class="cb-arrow">➔</div>
+            <div class="cb-state-box" id="cb-box-open">
+              <h4>OPEN</h4>
+              <p>Tripped! Fallback executed immediately. Downstream isolated.</p>
+            </div>
+            <div class="cb-arrow">➔</div>
+            <div class="cb-state-box" id="cb-box-halfopen">
+              <h4>HALF-OPEN</h4>
+              <p>Probing recovery. Single trial request allowed to verify health.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card flex-1">
+          <div class="card-header-flex">
+            <h3>Configured API Endpoints</h3>
+            <span class="tag-pill">7 Active Endpoints</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Rate Limit</th>
+                  <th>Auth</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="badge badge-primary">POST</span></td><td>/api/auth/login</td><td>50 req/m</td><td>Public</td></tr>
+                <tr><td><span class="badge badge-primary">GET</span></td><td>/api/users</td><td>200 req/m</td><td>JWT Bearer</td></tr>
+                <tr><td><span class="badge badge-primary">POST</span></td><td>/api/tasks</td><td>100 req/m</td><td>JWT Bearer</td></tr>
+                <tr><td><span class="badge badge-primary">GET</span></td><td>/api/monitoring/health</td><td>500 req/m</td><td>Public</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceName = urlParams.get('service') || 'api-gateway';
+
+    document.getElementById('detail-breadcrumb-title').textContent = serviceName;
+    document.getElementById('detail-service-name').textContent = serviceName;
+
+    async function restartCurrentService() {
+      try {
+        Notifications.info(`Restarting ${serviceName}...`);
+        await ApiClient.post('/api/monitoring/chaos', { type: 'SERVICE_RESTART', serviceName });
+        Notifications.success(`${serviceName} restarted successfully`);
+      } catch (e) {
+        Notifications.error(`Restart failed: ${e.message}`);
+      }
+    }
+
+    async function crashCurrentService() {
+      try {
+        Notifications.warning(`Simulating failure on ${serviceName}...`);
+        await ApiClient.post('/api/monitoring/chaos', { type: 'SERVICE_CRASH', serviceName });
+        document.getElementById('detail-status-badge').className = 'badge badge-danger';
+        document.getElementById('detail-status-badge').textContent = 'CRITICAL';
+        Notifications.error(`Fault injected into ${serviceName}`);
+      } catch (e) {
+        Notifications.error(`Fault injection failed: ${e.message}`);
+      }
+    }
+  </script>
+</body>
+</html>

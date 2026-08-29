@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Zero-Trust Mesh & OPA Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="concurrency.html" class="nav-item"><span class="nav-icon">🔒</span> Concurrency Studio</a>
+        <a href="zero-trust.html" class="nav-item active"><span class="nav-icon">🛡️</span> Zero-Trust Mesh</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Zero-Trust Mesh & OPA Policy Evaluation Playground</h1>
+          <p class="header-subtitle">Inspect SPIFFE / SPIRE Workload SVIDs, evaluate declarative OPA authorization policies, and verify mTLS encryption</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-mint-svid" class="btn btn-primary">🔑 Mint New SPIFFE SVID</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- OPA Policy Playground Form -->
+        <div class="grid-split-2 mb-4">
+          <!-- Policy Test Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Evaluate OPA Policy Request</h3>
+            </div>
+            <div class="card-body">
+              <form id="opa-eval-form">
+                <div class="form-group mb-3">
+                  <label>Subject Role / Workload SPIFFE ID</label>
+                  <input type="text" id="opa-subject" class="form-control" value="spiffe://nexusdist.mesh/ns/prod/sa/task-worker">
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Target Resource Path</label>
+                  <input type="text" id="opa-resource" class="form-control" value="/queues/tasks/enqueue">
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Action</label>
+                  <select id="opa-action" class="form-control">
+                    <option value="WRITE">WRITE (Mutate / Publish)</option>
+                    <option value="READ">READ (Query / Inspect)</option>
+                    <option value="SCHEMA_MIGRATION">SCHEMA_MIGRATION (Admin DDL)</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">⚡ Evaluate OPA Rules</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- OPA Decision Output HUD -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>OPA Authorization Decision</h3>
+              <span class="badge badge-success" id="opa-decision-badge">ALLOWED</span>
+            </div>
+            <div class="card-body">
+              <pre id="opa-decision-json" style="background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 6px; font-family: monospace; font-size: 13px; min-height: 180px;">{
+  "allow": true,
+  "decision": "ALLOWED",
+  "matchedRule": "WorkerQueuePoll",
+  "timestamp": "2026-08-29T07:20:00.000Z"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/zero-trust.js"></script>
+</body>
+</html>

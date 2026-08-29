@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Enterprise Account – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+  <div class="auth-wrapper">
+    <div class="auth-card card animate-slide-up">
+      <div class="auth-header text-center">
+        <div class="brand-logo-wrap justify-center">
+          <div class="logo-icon">🪐</div>
+          <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+        </div>
+        <h2>Create Enterprise Account</h2>
+        <p>Register a new operator profile with Role-Based Access Control</p>
+      </div>
+
+      <form id="register-form" class="auth-form" onsubmit="handleRegisterSubmit(event)">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="reg-fullname">Full Name</label>
+            <input type="text" id="reg-fullname" class="form-input" placeholder="Sarah Connor" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" class="form-input" placeholder="sconnor" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Work Email</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="sarah@enterprise.io" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="reg-role">Role</label>
+            <select id="reg-role" class="form-select">
+              <option value="DEVELOPER">Developer (Default)</option>
+              <option value="MANAGER">Manager</option>
+              <option value="USER">Standard User</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+          <div class="form-group flex-1">
+            <label for="reg-dept">Department</label>
+            <input type="text" id="reg-dept" class="form-input" placeholder="Platform Engineering" value="Platform Engineering">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="At least 6 characters" required minlength="6">
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block btn-lg">
+          <span id="reg-btn-text">Create Account & Join Cluster</span>
+          <span id="reg-btn-spinner" class="spinner" style="display:none;"></span>
+        </button>
+
+        <div class="auth-footer text-center">
+          <p>Already have an account? <a href="login.html" class="highlight-link">Sign In</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const department = document.getElementById('reg-dept').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      const btnText = document.getElementById('reg-btn-text');
+      const btnSpinner = document.getElementById('reg-btn-spinner');
+
+      btnText.textContent = 'Registering...';
+      btnSpinner.style.display = 'inline-block';
+
+      try {
+        await AuthManager.register({ fullName, username, email, role, department, password });
+        Notifications.success('Account created! Logging in...');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 600);
+      } catch (err) {
+        Notifications.error(err.message || 'Registration failed');
+        btnText.textContent = 'Create Account & Join Cluster';
+        btnSpinner.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

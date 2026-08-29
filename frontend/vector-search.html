@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Vector Database Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="vector-search.html" class="nav-item active"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Distributed Vector Database & ANN Search Explorer</h1>
+          <p class="header-subtitle">Explore high-dimensional HNSW vector index with real-time cosine similarity search and 2D embedding projections</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-seed-vectors" class="btn btn-secondary">🎲 Seed Random Clusters</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Search & Query Bar -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="filter-bar-grid">
+              <div style="grid-column: span 2;">
+                <label>Semantic Search Query</label>
+                <input type="text" id="vector-search-input" class="form-control" placeholder="Search clusters (e.g., 'distributed consensus failure' or 'jwt auth error')..." value="consensus failure">
+              </div>
+
+              <div>
+                <label>Top-K Neighbors</label>
+                <select id="vector-top-k" class="form-control">
+                  <option value="5">Top 5</option>
+                  <option value="10" selected>Top 10</option>
+                  <option value="20">Top 20</option>
+                </select>
+              </div>
+
+              <div class="filter-actions">
+                <button id="btn-run-vector-search" class="btn btn-primary btn-block">🔍 Find Nearest</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Projection Canvas & Nearest Neighbors List -->
+        <div class="grid-split-2">
+          <!-- 2D Canvas -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>2D Embedding Projection (HNSW Graph)</h3>
+              <span class="badge badge-info" id="vector-count-badge">50 Vectors</span>
+            </div>
+            <div class="card-body p-0">
+              <canvas id="vector-canvas" width="600" height="420" style="width: 100%; display: block; background: #0b0f19; border-radius: 0 0 8px 8px;"></canvas>
+            </div>
+          </div>
+
+          <!-- Top-K Neighbors Results -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Approximate Nearest Neighbors</h3>
+              <span class="badge badge-success" id="search-latency-badge">0.18ms</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Label / Document</th>
+                      <th>Cosine Distance</th>
+                      <th>Similarity</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vector-results-tbody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/vector-search.js"></script>
+</body>
+</html>

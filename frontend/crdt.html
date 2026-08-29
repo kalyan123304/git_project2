@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Distributed CRDT Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item active"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Distributed CRDT Synchronization Studio</h1>
+          <p class="header-subtitle">Interactive state-based & operation-based convergence for G-Counters, PN-Counters, OR-Sets, and RGA Sequences</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sync-all-crdts" class="btn btn-primary">🔄 Sync All Nodes (Merge)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Interactive 3-Node Topology Grid -->
+        <div class="grid-cards-3 mb-4">
+          <!-- Node Alpha -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Alpha (US-East)</h3>
+              <span class="badge badge-success">ACTIVE</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group mb-3">
+                <label>PN-Counter Value</label>
+                <div class="flex-row gap-2">
+                  <button class="btn btn-sm btn-danger" id="btn-alpha-dec">-1</button>
+                  <span class="counter-display" id="val-alpha-counter">0</span>
+                  <button class="btn btn-sm btn-success" id="btn-alpha-inc">+1</button>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label>OR-Set Elements</label>
+                <div class="flex-row gap-2 mb-2">
+                  <input type="text" id="input-alpha-set" class="form-control" placeholder="item tag...">
+                  <button class="btn btn-sm btn-primary" id="btn-alpha-add-set">Add</button>
+                </div>
+                <div class="tag-cloud" id="tags-alpha-set"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node Beta -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Beta (EU-West)</h3>
+              <span class="badge badge-success">ACTIVE</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group mb-3">
+                <label>PN-Counter Value</label>
+                <div class="flex-row gap-2">
+                  <button class="btn btn-sm btn-danger" id="btn-beta-dec">-1</button>
+                  <span class="counter-display" id="val-beta-counter">0</span>
+                  <button class="btn btn-sm btn-success" id="btn-beta-inc">+1</button>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label>OR-Set Elements</label>
+                <div class="flex-row gap-2 mb-2">
+                  <input type="text" id="input-beta-set" class="form-control" placeholder="item tag...">
+                  <button class="btn btn-sm btn-primary" id="btn-beta-add-set">Add</button>
+                </div>
+                <div class="tag-cloud" id="tags-beta-set"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Node Gamma -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Gamma (AP-East)</h3>
+              <span class="badge badge-success">ACTIVE</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group mb-3">
+                <label>PN-Counter Value</label>
+                <div class="flex-row gap-2">
+                  <button class="btn btn-sm btn-danger" id="btn-gamma-dec">-1</button>
+                  <span class="counter-display" id="val-gamma-counter">0</span>
+                  <button class="btn btn-sm btn-success" id="btn-gamma-inc">+1</button>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label>OR-Set Elements</label>
+                <div class="flex-row gap-2 mb-2">
+                  <input type="text" id="input-gamma-set" class="form-control" placeholder="item tag...">
+                  <button class="btn btn-sm btn-primary" id="btn-gamma-add-set">Add</button>
+                </div>
+                <div class="tag-cloud" id="tags-gamma-set"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Converged State HUD -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Converged State (Strong Eventual Consistency)</h3>
+            <span class="badge badge-info" id="sync-status-badge">Synced</span>
+          </div>
+          <div class="card-body">
+            <div class="metrics-row-4">
+              <div class="metric-card">
+                <span class="metric-label">Converged Counter Value</span>
+                <span class="metric-value" id="val-converged-counter">0</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Converged OR-Set Elements</span>
+                <span class="metric-value" id="val-converged-set-count">0</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Mathematical Invariant</span>
+                <span class="metric-value text-success">LUB (Join-Semilattice)</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Conflict Resolution</span>
+                <span class="metric-value text-info">Deterministic CmRDT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/crdt-studio.js"></script>
+</body>
+</html>

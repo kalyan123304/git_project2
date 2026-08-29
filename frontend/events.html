@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event-Driven Stream – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li class="active"><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Distributed Event Stream</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Events Overview & Vector Clock Info -->
+      <div class="card event-stream-header">
+        <div class="card-header-flex">
+          <div>
+            <h2>Real-Time Domain Event Stream</h2>
+            <p>Causal ordering guaranteed by Lamport Timestamps & Vector Clocks.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="fetchEventStream()">Refresh Stream</button>
+        </div>
+      </div>
+
+      <!-- Events List -->
+      <div class="card events-table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Event ID</th>
+                <th>Event Name</th>
+                <th>Source Service</th>
+                <th>Vector Clock</th>
+                <th>Timestamp</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="events-stream-tbody">
+              <tr>
+                <td><code>evt_8841_9a2</code></td>
+                <td><span class="badge badge-primary">TaskCreated</span></td>
+                <td>task-service</td>
+                <td><code>{"task-service": 12, "gateway": 4}</code></td>
+                <td>Just now</td>
+                <td><button class="btn btn-outline btn-xs" onclick="replayEvent('evt_8841_9a2')">Replay</button></td>
+              </tr>
+              <tr>
+                <td><code>evt_8840_7c1</code></td>
+                <td><span class="badge badge-healthy">UserLoggedIn</span></td>
+                <td>auth-service</td>
+                <td><code>{"auth-service": 28, "gateway": 3}</code></td>
+                <td>1m ago</td>
+                <td><button class="btn btn-outline btn-xs" onclick="replayEvent('evt_8840_7c1')">Replay</button></td>
+              </tr>
+              <tr>
+                <td><code>evt_8839_b14</code></td>
+                <td><span class="badge badge-info">ServiceHeartbeat</span></td>
+                <td>monitoring-service</td>
+                <td><code>{"monitoring": 45}</code></td>
+                <td>2m ago</td>
+                <td><button class="btn btn-outline btn-xs" onclick="replayEvent('evt_8839_b14')">Replay</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    async function fetchEventStream() {
+      try {
+        const resp = await ApiClient.get('/gateway/events?limit=30');
+        if (resp && resp.data) {
+          renderEvents(resp.data);
+        }
+      } catch (e) {
+        console.error('Failed to fetch events:', e);
+      }
+    }
+
+    function renderEvents(events) {
+      const tbody = document.getElementById('events-stream-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = events.map(evt => `
+        <tr>
+          <td><code>${evt.id || 'evt_00'}</code></td>
+          <td><span class="badge badge-primary">${evt.name}</span></td>
+          <td>${evt.sourceService || 'system'}</td>
+          <td><code>${JSON.stringify(evt.vectorClock || { node: 1 })}</code></td>
+          <td>${new Date(evt.timestamp || Date.now()).toLocaleTimeString()}</td>
+          <td><button class="btn btn-outline btn-xs" onclick="replayEvent('${evt.id}')">Replay</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function replayEvent(id) {
+      try {
+        Notifications.info(`Replaying event ${id}...`);
+        await ApiClient.post(`/gateway/events/${id}/replay`, {});
+        Notifications.success(`Event ${id} replayed onto Event Bus`);
+      } catch (e) {
+        Notifications.error(`Replay failed: ${e.message}`);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => fetchEventStream());
+  </script>
+</body>
+</html>

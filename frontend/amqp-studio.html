@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – AMQP Exchange Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="concurrency.html" class="nav-item"><span class="nav-icon">🔒</span> Concurrency Studio</a>
+        <a href="zero-trust.html" class="nav-item"><span class="nav-icon">🛡️</span> Zero-Trust Mesh</a>
+        <a href="amqp-studio.html" class="nav-item active"><span class="nav-icon">🐰</span> AMQP Studio</a>
+        <a href="percolator.html" class="nav-item"><span class="nav-icon">☕</span> Percolator 2PC</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>AMQP 0-9-1 Message Routing & Exchange Studio</h1>
+          <p class="header-subtitle">Test Topic wildcard bindings (*, #), Fanout broadcasts, Direct bindings, and Dead Letter Exchange forwarding</p>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Publish Form & Exchanges Grid -->
+        <div class="grid-split-2 mb-4">
+          <!-- Publish Message -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Publish AMQP Message</h3>
+            </div>
+            <div class="card-body">
+              <form id="amqp-publish-form">
+                <div class="form-group mb-3">
+                  <label>Target Exchange</label>
+                  <select id="amqp-exchange-select" class="form-control">
+                    <option value="amq.topic">amq.topic (Topic Exchange with Wildcards)</option>
+                    <option value="amq.direct">amq.direct (Exact Routing Key Match)</option>
+                    <option value="amq.fanout">amq.fanout (Broadcast to All Queues)</option>
+                  </select>
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Routing Key</label>
+                  <input type="text" id="amqp-routing-key" class="form-control" value="orders.us.electronics">
+                </div>
+
+                <div class="form-group mb-3">
+                  <label>Message Payload (JSON)</label>
+                  <textarea id="amqp-payload" class="form-control" rows="3">{"orderId": "ord_9901", "total": 249.99, "currency": "USD"}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">🚀 Publish to Exchange</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Active Queues & Deliveries HUD -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3>Active Queues & Bindings</h3>
+              <span class="badge badge-info">3 Bound Queues</span>
+            </div>
+            <div class="card-body">
+              <div class="queue-list" id="amqp-queues-container">
+                <div class="queue-item mb-3 p-3 bg-tertiary rounded">
+                  <div class="flex-between">
+                    <b>Queue: us.orders.queue</b>
+                    <span class="badge badge-success" id="count-q1">0 msgs</span>
+                  </div>
+                  <small class="text-muted">Binding Key: <code>orders.us.*</code></small>
+                </div>
+
+                <div class="queue-item mb-3 p-3 bg-tertiary rounded">
+                  <div class="flex-between">
+                    <b>Queue: all.orders.audit</b>
+                    <span class="badge badge-success" id="count-q2">0 msgs</span>
+                  </div>
+                  <small class="text-muted">Binding Key: <code>orders.#</code></small>
+                </div>
+
+                <div class="queue-item p-3 bg-tertiary rounded">
+                  <div class="flex-between">
+                    <b>Queue: eu.orders.queue</b>
+                    <span class="badge badge-neutral" id="count-q3">0 msgs</span>
+                  </div>
+                  <small class="text-muted">Binding Key: <code>orders.eu.*</code></small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/amqp-studio.js"></script>
+</body>
+</html>

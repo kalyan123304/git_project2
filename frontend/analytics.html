@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLA & Analytics – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/analytics.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li class="active"><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+      <div class="nav-section-title">ADMINISTRATION</div>
+      <ul>
+        <li><a href="users.html"><i class="nav-icon">👥</i> <span>User Management</span></a></li>
+        <li><a href="alerts.html"><i class="nav-icon">🚨</i> <span>Alerts & Incidents</span></a></li>
+        <li><a href="settings.html"><i class="nav-icon">⚙️</i> <span>Cluster Settings</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Platform Analytics & SLA</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary btn-sm" id="btn-export-analytics">📥 Export Report (CSV)</button>
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- KPI Summary Cards -->
+      <section class="analytics-kpi-row">
+        <div class="card kpi-card">
+          <span class="lbl">Cluster Throughput</span>
+          <h2 id="kpi-total-rps">1,420 req/s</h2>
+          <span class="sub text-success">↑ 8% from last week</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">SLA Availability</span>
+          <h2 id="kpi-sla-score">99.98%</h2>
+          <span class="sub text-success">Target: 99.90%</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Total Jobs Executed</span>
+          <h2 id="kpi-total-tasks">2,840</h2>
+          <span class="sub text-info">99.4% Success Rate</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Registered Operators</span>
+          <h2 id="kpi-total-users">48</h2>
+          <span class="sub text-primary">4 Teams</span>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="analytics-charts-grid">
+        <div class="card chart-box">
+          <div class="card-header-flex">
+            <h3>Weekly Request Distribution Trend</h3>
+            <span class="badge badge-primary">7-Day Aggregation</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="chart-traffic-history"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-box">
+          <div class="card-header-flex">
+            <h3>Error Budget Remaining (30-Day Rolling SLO)</h3>
+            <span class="badge badge-healthy">82% Available</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="chart-error-budget"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports List -->
+      <section class="analytics-reports-section card">
+        <div class="card-header-flex">
+          <h3>Generated System Performance Reports</h3>
+          <span class="tag-pill">3 Available Reports</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Report Name</th>
+                <th>Type</th>
+                <th>Generated</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cluster Latency Distribution (P50, P90, P99)</strong></td>
+                <td><span class="badge badge-info">Performance</span></td>
+                <td>Today, 10:00 AM</td>
+                <td><span class="badge badge-healthy">READY</span></td>
+                <td><button class="btn btn-outline btn-xs" onclick="Analytics.exportCSV()">Download CSV</button></td>
+              </tr>
+              <tr>
+                <td><strong>Microservice Error Budget & SLA Burn Rate</strong></td>
+                <td><span class="badge badge-warning">SLA/SLO</span></td>
+                <td>Today, 09:00 AM</td>
+                <td><span class="badge badge-healthy">READY</span></td>
+                <td><button class="btn btn-outline btn-xs" onclick="Analytics.exportCSV()">Download CSV</button></td>
+              </tr>
+              <tr>
+                <td><strong>Task Worker Throughput and Concurrency Report</strong></td>
+                <td><span class="badge badge-primary">Compute</span></td>
+                <td>Today, 08:00 AM</td>
+                <td><span class="badge badge-healthy">READY</span></td>
+                <td><button class="btn btn-outline btn-xs" onclick="Analytics.exportCSV()">Download CSV</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

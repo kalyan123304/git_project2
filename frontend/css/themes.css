@@ -1,0 +1,28 @@
+/**
+ * NEXUSDIST - Theme Variations (Dark, Cyber, Light)
+ */
+
+body.theme-cyber {
+  --bg-primary: #05070e;
+  --bg-secondary: #090e1c;
+  --bg-tertiary: #0f172a;
+  --color-primary: #00f0ff;
+  --color-primary-light: #70f7ff;
+  --color-primary-dark: #00b4d8;
+  --color-primary-glow: rgba(0, 240, 255, 0.35);
+  --border-color-hover: rgba(0, 240, 255, 0.5);
+}
+
+body.theme-light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: #ffffff;
+  --bg-input: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-glass: 1px solid #e2e8f0;
+}

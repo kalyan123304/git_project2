@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed Tasks – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li class="active"><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Distributed Task Engine</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary btn-sm" onclick="App.openModal('create-task-modal')">+ Create Task</button>
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Summary Worker Pool Cards -->
+      <section class="task-stats-grid">
+        <div class="card kpi-card">
+          <span class="lbl">Active Workers</span>
+          <h2 id="worker-pool-count">4 Nodes</h2>
+          <span class="sub text-success">Pool Status: HEALTHY</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Queue Depth</span>
+          <h2 id="task-queue-depth">0 Tasks</h2>
+          <span class="sub text-primary">Priority Scheduler</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Processing</span>
+          <h2 id="tasks-processing-count">0 Active</h2>
+          <span class="sub text-warning">Auto-load balanced</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Worker Pool Scale</span>
+          <div class="scale-worker-controls">
+            <button class="btn btn-outline btn-xs" onclick="TaskManager.scaleWorkers(-1)">-</button>
+            <span id="worker-scale-val" class="scale-val">4</span>
+            <button class="btn btn-outline btn-xs" onclick="TaskManager.scaleWorkers(1)">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAG Workflow Submission Card -->
+      <div class="card dag-panel-card">
+        <div class="card-header-flex">
+          <h3>DAG Workflow Orchestration</h3>
+          <button class="btn btn-secondary btn-sm" onclick="TaskManager.submitSampleDAG()">Dispatch ETL DAG Workflow</button>
+        </div>
+        <div id="dag-visualizer-container" class="dag-container">
+          <!-- DAG SVG rendered here -->
+        </div>
+      </div>
+
+      <!-- Tasks List Table -->
+      <div class="card tasks-list-card">
+        <div class="card-header-flex">
+          <h3>Task Execution Log</h3>
+          <div class="filter-pills-group">
+            <button class="btn btn-outline btn-xs active" onclick="TaskManager.filterTasks('ALL')">All</button>
+            <button class="btn btn-outline btn-xs" onclick="TaskManager.filterTasks('QUEUED')">Queued</button>
+            <button class="btn btn-outline btn-xs" onclick="TaskManager.filterTasks('PROCESSING')">Processing</button>
+            <button class="btn btn-outline btn-xs" onclick="TaskManager.filterTasks('COMPLETED')">Completed</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Task ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Worker</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-table-tbody">
+              <!-- Rendered by task-manager.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Task Modal -->
+  <div id="create-task-modal" class="modal-backdrop">
+    <div class="modal-dialog animate-slide-up">
+      <div class="modal-header">
+        <h3>Create Distributed Task</h3>
+        <button class="modal-close" onclick="App.closeModal('create-task-modal')">×</button>
+      </div>
+      <form onsubmit="TaskManager.handleCreateTaskSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Task Title</label>
+            <input type="text" id="task-title-input" class="form-input" placeholder="e.g. Generate ML Model Embeddings" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Task Type</label>
+              <select id="task-type-select" class="form-select">
+                <option value="DATA_PROCESSING">Data Processing</option>
+                <option value="IMAGE_RESIZE">Image Resize</option>
+                <option value="REPORT_GEN">Report Generation</option>
+                <option value="SYNC_DATABASE">Database Sync</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label>Priority</label>
+              <select id="task-priority-select" class="form-select">
+                <option value="HIGH">High Priority</option>
+                <option value="NORMAL" selected>Normal</option>
+                <option value="LOW">Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="App.closeModal('create-task-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Dispatch Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/dag-visualizer.js"></script>
+  <script src="js/task-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

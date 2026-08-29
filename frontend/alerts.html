@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts & Incident Response – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+      <div class="nav-section-title">ADMINISTRATION</div>
+      <ul>
+        <li><a href="users.html"><i class="nav-icon">👥</i> <span>User Management</span></a></li>
+        <li class="active"><a href="alerts.html"><i class="nav-icon">🚨</i> <span>Alerts & Incidents</span></a></li>
+        <li><a href="settings.html"><i class="nav-icon">⚙️</i> <span>Cluster Settings</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Alerts & Incident Response</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Summary Incident KPIs -->
+      <section class="alerts-stats-grid">
+        <div class="card kpi-card">
+          <span class="lbl">Active Incidents</span>
+          <h2 id="alerts-active-count" class="text-success">0 Incidents</h2>
+          <span class="sub text-success">All systems normal</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Critical Thresholds</span>
+          <h2>4 Rules</h2>
+          <span class="sub text-info">Auto-Evaluated</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Acknowledged</span>
+          <h2 id="alerts-ack-count">0</h2>
+          <span class="sub text-primary">Assigned to On-Call</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">MTTR (Mean Time to Resolve)</span>
+          <h2>1.8 min</h2>
+          <span class="sub text-success">Self-healing enabled</span>
+        </div>
+      </section>
+
+      <!-- Alerts List -->
+      <div class="card alerts-table-card">
+        <div class="card-header-flex">
+          <h3>Incident Stream & Trigger History</h3>
+          <div class="filter-pills-group">
+            <button class="btn btn-outline btn-xs active" onclick="loadAlerts('ALL')">All</button>
+            <button class="btn btn-outline btn-xs" onclick="loadAlerts('ACTIVE')">Active</button>
+            <button class="btn btn-outline btn-xs" onclick="loadAlerts('RESOLVED')">Resolved</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Alert Title</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Triggered At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-table-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    async function loadAlerts(filter = 'ALL') {
+      try {
+        const resp = await ApiClient.get('/api/monitoring/alerts?limit=30');
+        if (resp && resp.data && resp.data.alerts) {
+          let list = resp.data.alerts;
+          if (filter !== 'ALL') {
+            list = list.filter(a => a.status === filter);
+          }
+          renderAlerts(list);
+        }
+      } catch (e) {
+        console.error('Failed to load alerts:', e);
+      }
+    }
+
+    function renderAlerts(alerts) {
+      const tbody = document.getElementById('alerts-table-tbody');
+      if (!tbody) return;
+
+      if (alerts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted" style="padding: 2rem;">No active alerts found. Cluster running smoothly.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = alerts.map(a => `
+        <tr>
+          <td><span class="badge ${a.severity === 'CRITICAL' ? 'badge-danger' : (a.severity === 'WARNING' ? 'badge-warning' : 'badge-info')}">${a.severity}</span></td>
+          <td><strong>${a.title}</strong><br><small class="text-muted">${a.description || ''}</small></td>
+          <td>${a.serviceId || 'cluster'}</td>
+          <td><span class="badge badge-outline">${a.status}</span></td>
+          <td>${new Date(a.createdAt || a._createdAt || Date.now()).toLocaleTimeString()}</td>
+          <td>
+            ${a.status === 'ACTIVE' ? `<button class="btn btn-warning-outline btn-xs" onclick="ackAlert('${a.id}')">Acknowledge</button>` : ''}
+            ${a.status !== 'RESOLVED' ? `<button class="btn btn-primary btn-xs" onclick="resolveAlert('${a.id}')">Resolve</button>` : '<span class="text-success">✓ Resolved</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function ackAlert(id) {
+      try {
+        await ApiClient.post(`/api/monitoring/alerts/${id}/ack`, {});
+        Notifications.info(`Alert ${id} acknowledged`);
+        loadAlerts();
+      } catch (e) {
+        Notifications.error(`Action failed: ${e.message}`);
+      }
+    }
+
+    async function resolveAlert(id) {
+      try {
+        await ApiClient.post(`/api/monitoring/alerts/${id}/resolve`, {});
+        Notifications.success(`Alert ${id} marked resolved`);
+        loadAlerts();
+      } catch (e) {
+        Notifications.error(`Action failed: ${e.message}`);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => loadAlerts());
+  </script>
+</body>
+</html>

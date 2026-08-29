@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Percolator 2PC Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="concurrency.html" class="nav-item"><span class="nav-icon">🔒</span> Concurrency Studio</a>
+        <a href="zero-trust.html" class="nav-item"><span class="nav-icon">🛡️</span> Zero-Trust Mesh</a>
+        <a href="amqp-studio.html" class="nav-item"><span class="nav-icon">🐰</span> AMQP Studio</a>
+        <a href="percolator.html" class="nav-item active"><span class="nav-icon">☕</span> Percolator 2PC</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Google Percolator 2-Phase Snapshot Isolation Studio</h1>
+          <p class="header-subtitle">Visualize decentralized distributed transactions with Primary and Secondary locks, Prewrite, and Commit phases</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-run-percolator-tx" class="btn btn-primary">⚡ Execute Percolator Tx ($100 Transfer)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- 2 Accounts Grid (Primary & Secondary) -->
+        <div class="grid-split-2 mb-4">
+          <!-- Account Alice (Primary Key) -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Account Alice (Primary Key)</h3>
+              <span class="badge badge-warning" id="alice-lock-badge">NO LOCK</span>
+            </div>
+            <div class="card-body">
+              <p>Balance: <b id="alice-balance">$1,000</b></p>
+              <div class="percolator-columns mt-3" style="font-family: monospace; font-size: 12px;">
+                <div>data: <span id="alice-data">startTs=1000, val=$1000</span></div>
+                <div>lock: <span id="alice-lock">null</span></div>
+                <div>write: <span id="alice-write">commitTs=1001 -&gt; 1000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Bob (Secondary Key) -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Account Bob (Secondary Key)</h3>
+              <span class="badge badge-warning" id="bob-lock-badge">NO LOCK</span>
+            </div>
+            <div class="card-body">
+              <p>Balance: <b id="bob-balance">$500</b></p>
+              <div class="percolator-columns mt-3" style="font-family: monospace; font-size: 12px;">
+                <div>data: <span id="bob-data">startTs=1000, val=$500</span></div>
+                <div>lock: <span id="bob-lock">null</span></div>
+                <div>write: <span id="bob-write">commitTs=1001 -&gt; 1000</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Percolator Step Log -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Percolator Transaction Timeline</h3>
+            <span class="badge badge-success" id="percolator-tx-status">Ready</span>
+          </div>
+          <div class="card-body p-0">
+            <div id="percolator-log" style="height: 240px; overflow-y: auto; padding: 14px; font-family: monospace; font-size: 13px; background: #0b0f19;">
+              <!-- Dynamic Percolator events -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/percolator-studio.js"></script>
+</body>
+</html>

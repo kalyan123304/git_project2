@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Distributed Clocks Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item active"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Distributed Time, Causality & Clocks Studio</h1>
+          <p class="header-subtitle">Interactive comparison of Lamport Logical Timestamps, Vector Clocks, Hybrid Logical Clocks (HLC), and Spanner TrueTime intervals</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-advance-all-clocks" class="btn btn-primary">⚡ Send Cross-Node RPC Message</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- 3-Node Clocks Grid -->
+        <div class="grid-cards-3 mb-4">
+          <!-- Node 1 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Alpha (US-East)</h3>
+              <span class="badge badge-success">IN-SYNC</span>
+            </div>
+            <div class="card-body">
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Lamport Timestamp:</span>
+                <b class="clock-val" id="val-alpha-lamport">1</b>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Vector Clock:</span>
+                <code class="clock-val text-info" id="val-alpha-vector">&lt;1, 0, 0&gt;</code>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Hybrid Clock (HLC):</span>
+                <code class="clock-val text-warning" id="val-alpha-hlc">0:0</code>
+              </div>
+              <div class="clock-display-row">
+                <span class="text-muted">TrueTime ε:</span>
+                <span class="badge badge-info" id="val-alpha-truetime">±4.2ms</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-local-event" data-node="alpha">Record Local Event</button>
+            </div>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Beta (EU-West)</h3>
+              <span class="badge badge-success">IN-SYNC</span>
+            </div>
+            <div class="card-body">
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Lamport Timestamp:</span>
+                <b class="clock-val" id="val-beta-lamport">1</b>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Vector Clock:</span>
+                <code class="clock-val text-info" id="val-beta-vector">&lt;0, 1, 0&gt;</code>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Hybrid Clock (HLC):</span>
+                <code class="clock-val text-warning" id="val-beta-hlc">0:0</code>
+              </div>
+              <div class="clock-display-row">
+                <span class="text-muted">TrueTime ε:</span>
+                <span class="badge badge-info" id="val-beta-truetime">±5.8ms</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-local-event" data-node="beta">Record Local Event</button>
+            </div>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Node Gamma (AP-East)</h3>
+              <span class="badge badge-success">IN-SYNC</span>
+            </div>
+            <div class="card-body">
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Lamport Timestamp:</span>
+                <b class="clock-val" id="val-gamma-lamport">1</b>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Vector Clock:</span>
+                <code class="clock-val text-info" id="val-gamma-vector">&lt;0, 0, 1&gt;</code>
+              </div>
+              <div class="clock-display-row mb-3">
+                <span class="text-muted">Hybrid Clock (HLC):</span>
+                <code class="clock-val text-warning" id="val-gamma-hlc">0:0</code>
+              </div>
+              <div class="clock-display-row">
+                <span class="text-muted">TrueTime ε:</span>
+                <span class="badge badge-info" id="val-gamma-truetime">±6.1ms</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-outline btn-block btn-local-event" data-node="gamma">Record Local Event</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Causality Timeline Canvas -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Causality DAG Timeline (Happens-Before Relational Graph)</h3>
+            <span class="badge badge-info">Partial Order Preserved</span>
+          </div>
+          <div class="card-body p-0">
+            <canvas id="clocks-timeline-canvas" width="900" height="240" style="width: 100%; display: block; background: #0b0f19; border-radius: 0 0 8px 8px;"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/clocks-visualizer.js"></script>
+</body>
+</html>

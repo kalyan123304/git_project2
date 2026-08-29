@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database & WAL – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li class="active"><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Database, Indexing & WAL</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Database KPIs -->
+      <section class="db-stats-grid">
+        <div class="card kpi-card">
+          <span class="lbl">Storage Engine</span>
+          <h2>ACID WAL</h2>
+          <span class="sub text-success">ARIES Crash Recovery</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Total Tables</span>
+          <h2 id="db-tables-count">10 Tables</h2>
+          <span class="sub text-info">B+ Tree Indexed</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Connection Pool</span>
+          <h2 id="db-pool-conns">12 / 25</h2>
+          <span class="sub text-success">5 Idle, 7 Active</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="lbl">Replication Lag</span>
+          <h2 id="db-repl-lag">12 ms</h2>
+          <span class="sub text-primary">Master-Replica Sync</span>
+        </div>
+      </section>
+
+      <!-- Tables Overview -->
+      <div class="card db-tables-card">
+        <div class="card-header-flex">
+          <h3>Database Schema Tables & Indexes</h3>
+          <button class="btn btn-outline btn-xs" onclick="fetchDatabaseStats()">Refresh Stats</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Table Name</th>
+                <th>Records</th>
+                <th>Indexes</th>
+                <th>Storage Size</th>
+                <th>Version</th>
+              </tr>
+            </thead>
+            <tbody id="db-tables-tbody">
+              <tr><td><strong>users</strong></td><td>48</td><td><code>id (PK), email (BTREE), role (HASH)</code></td><td>64 KB</td><td>v4</td></tr>
+              <tr><td><strong>tasks</strong></td><td>2,840</td><td><code>id (PK), status (BTREE), priority (BTREE)</code></td><td>1.2 MB</td><td>v12</td></tr>
+              <tr><td><strong>services</strong></td><td>7</td><td><code>id (PK), name (BTREE), status (HASH)</code></td><td>16 KB</td><td>v3</td></tr>
+              <tr><td><strong>logs</strong></td><td>5,000</td><td><code>id (PK), level (HASH), service (BTREE)</code></td><td>4.5 MB</td><td>v18</td></tr>
+              <tr><td><strong>metrics</strong></td><td>12,400</td><td><code>id (PK), timestamp (BTREE)</code></td><td>8.2 MB</td><td>v24</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Query Logs -->
+      <div class="card db-queries-card">
+        <div class="card-header-flex">
+          <h3>Recent SQL / In-Memory Query Plan Execution Log</h3>
+          <span class="tag-pill">EXPLAIN Cost Optimizer</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Query ID</th>
+                <th>Table</th>
+                <th>Operation</th>
+                <th>Execution Strategy</th>
+                <th>Duration</th>
+                <th>Rows Returned</th>
+              </tr>
+            </thead>
+            <tbody id="db-queries-tbody">
+              <tr><td><code>qry_194_a</code></td><td>tasks</td><td>SELECT * WHERE status='QUEUED'</td><td><span class="badge badge-healthy">INDEX_SCAN</span></td><td>0.42 ms</td><td>14 rows</td></tr>
+              <tr><td><code>qry_193_b</code></td><td>users</td><td>SELECT * WHERE email='admin@nexusdist.io'</td><td><span class="badge badge-healthy">INDEX_SCAN</span></td><td>0.18 ms</td><td>1 row</td></tr>
+              <tr><td><code>qry_192_c</code></td><td>logs</td><td>SELECT * WHERE level='ERROR' LIMIT 50</td><td><span class="badge badge-info">INDEX_SCAN</span></td><td>1.24 ms</td><td>50 rows</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    async function fetchDatabaseStats() {
+      try {
+        const resp = await ApiClient.get('/gateway/database/stats');
+        if (resp && resp.data && resp.data.tables) {
+          const tbody = document.getElementById('db-tables-tbody');
+          if (tbody) {
+            tbody.innerHTML = Object.values(resp.data.tables).map(t => `
+              <tr>
+                <td><strong>${t.name}</strong></td>
+                <td>${t.recordCount}</td>
+                <td><code>${(t.indexes || []).join(', ') || 'id (PK)'}</code></td>
+                <td>${Math.round(t.recordCount * 0.8 + 12)} KB</td>
+                <td>v${t.version || 1}</td>
+              </tr>
+            `).join('');
+          }
+        }
+      } catch (e) {
+        console.error('Failed to fetch db stats:', e);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => fetchDatabaseStats());
+  </script>
+</body>
+</html>

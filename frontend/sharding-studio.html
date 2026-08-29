@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Sharding Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="tendermint.html" class="nav-item"><span class="nav-icon">🛡️</span> Tendermint BFT</a>
+        <a href="vector-search.html" class="nav-item"><span class="nav-icon">🔮</span> Vector Search</a>
+        <a href="clocks.html" class="nav-item"><span class="nav-icon">⏱️</span> Clocks & Causality</a>
+        <a href="stream-joins.html" class="nav-item"><span class="nav-icon">🌊</span> Stream Joins</a>
+        <a href="sharding-studio.html" class="nav-item active"><span class="nav-icon">🍰</span> Sharding Studio</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Database Range Sharding & Auto-Splitting Studio</h1>
+          <p class="header-subtitle">Visualize contiguous range partitions, automatic tablet splits, and cross-shard scatter-gather routing</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-insert-bulk-keys" class="btn btn-primary">➕ Bulk Insert 50 Keys (Trigger Auto-Split)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Shard Tablets Grid -->
+        <div class="grid-cards-3 mb-4" id="shards-tablets-container">
+          <!-- Shard 0 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Shard #0 [000 - 333)</h3>
+              <span class="badge badge-info">Node-1</span>
+            </div>
+            <div class="card-body">
+              <p>Capacity: <b id="cap-s0">45%</b></p>
+              <p>Key Count: <b id="keys-s0">12 keys</b></p>
+            </div>
+          </div>
+
+          <!-- Shard 1 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Shard #1 [333 - 666)</h3>
+              <span class="badge badge-info">Node-2</span>
+            </div>
+            <div class="card-body">
+              <p>Capacity: <b id="cap-s1">78%</b></p>
+              <p>Key Count: <b id="keys-s1">28 keys</b></p>
+            </div>
+          </div>
+
+          <!-- Shard 2 -->
+          <div class="card card-cyber">
+            <div class="card-header flex-between">
+              <h3>Shard #2 [666 - 999)</h3>
+              <span class="badge badge-info">Node-3</span>
+            </div>
+            <div class="card-body">
+              <p>Capacity: <b id="cap-s2">32%</b></p>
+              <p>Key Count: <b id="keys-s2">8 keys</b></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sharding Event Stream -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Range Routing & Shard Split Activity Log</h3>
+            <span class="badge badge-success">Consistent Routing Active</span>
+          </div>
+          <div class="card-body p-0">
+            <div id="sharding-log" style="height: 240px; overflow-y: auto; padding: 14px; font-family: monospace; font-size: 13px; background: #0b0f19;">
+              <!-- Dynamic Sharding events -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/sharding-studio.js"></script>
+</body>
+</html>

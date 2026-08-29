@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Catalog – NEXUSDIST</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="app-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo-wrap">
+        <div class="logo-icon">🪐</div>
+        <span class="logo-text">NEXUS<span class="highlight">DIST</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">PLATFORM CORE</div>
+      <ul>
+        <li><a href="dashboard.html"><i class="nav-icon">📊</i> <span>Dashboard</span></a></li>
+        <li class="active"><a href="services.html"><i class="nav-icon">🧩</i> <span>Services Catalog</span></a></li>
+        <li><a href="monitoring.html"><i class="nav-icon">📈</i> <span>Monitoring & Metrics</span></a></li>
+        <li><a href="network.html"><i class="nav-icon">🕸️</i> <span>Network Topology</span></a></li>
+        <li><a href="tasks.html"><i class="nav-icon">⚙️</i> <span>Distributed Tasks</span></a></li>
+      </ul>
+      <div class="nav-section-title">DISTRIBUTED INFRA</div>
+      <ul>
+        <li><a href="queues.html"><i class="nav-icon">📬</i> <span>Message Queues</span></a></li>
+        <li><a href="events.html"><i class="nav-icon">⚡</i> <span>Event Stream</span></a></li>
+        <li><a href="databases.html"><i class="nav-icon">🗄️</i> <span>Database & WAL</span></a></li>
+        <li><a href="logs.html"><i class="nav-icon">📜</i> <span>Log Explorer</span></a></li>
+        <li><a href="analytics.html"><i class="nav-icon">📉</i> <span>SLA & Analytics</span></a></li>
+      </ul>
+      <div class="nav-section-title">ADMINISTRATION</div>
+      <ul>
+        <li><a href="users.html"><i class="nav-icon">👥</i> <span>User Management</span></a></li>
+        <li><a href="alerts.html"><i class="nav-icon">🚨</i> <span>Alerts & Incidents</span></a></li>
+        <li><a href="settings.html"><i class="nav-icon">⚙️</i> <span>Cluster Settings</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="app-main-wrapper">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebar-toggle-btn">☰</button>
+        <div class="breadcrumb-trail">
+          <span class="crumb-root">NEXUSDIST</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Microservices Catalog</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm" id="theme-toggle-btn">☀️ Light</button>
+        <div id="header-user-badge"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Page Summary Ribbon -->
+      <div class="page-summary-header">
+        <div>
+          <h2>Microservices Mesh</h2>
+          <p>Real-time service health, CPU/Memory telemetry, RPS throughput, and lifecycle management.</p>
+        </div>
+        <div class="summary-stats-pills">
+          <div class="pill-stat"><span class="lbl">Total:</span> <strong id="stat-total-services">7</strong></div>
+          <div class="pill-stat text-success"><span class="lbl">Healthy:</span> <strong id="stat-healthy-services">7</strong></div>
+          <div class="pill-stat text-warning"><span class="lbl">Warning:</span> <strong id="stat-warning-services">0</strong></div>
+          <div class="pill-stat text-danger"><span class="lbl">Critical:</span> <strong id="stat-critical-services">0</strong></div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="catalog-filters-bar card">
+        <div class="search-box">
+          <input type="text" id="services-search-input" class="form-input" placeholder="Search service name, tag, or port...">
+        </div>
+        <div class="filter-buttons-group">
+          <button class="btn btn-outline btn-sm service-filter-btn active" data-status="ALL">All Services</button>
+          <button class="btn btn-outline btn-sm service-filter-btn" data-status="HEALTHY">Healthy</button>
+          <button class="btn btn-outline btn-sm service-filter-btn" data-status="WARNING">Warning</button>
+          <button class="btn btn-outline btn-sm service-filter-btn" data-status="CRITICAL">Critical</button>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid-container" class="services-grid">
+        <!-- Rendered by services.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

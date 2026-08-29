@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUSDIST – Distributed SQL Runner</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tables.css">
+</head>
+<body class="theme-dark">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🪐</div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUSDIST</span>
+          <span class="brand-sub">Distributed Mesh</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">MANAGEMENT</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="services.html" class="nav-item"><span class="nav-icon">⚡</span> Services Mesh</a>
+        <a href="tasks.html" class="nav-item"><span class="nav-icon">📋</span> Task Scheduler</a>
+        <a href="workflows.html" class="nav-item"><span class="nav-icon">🔀</span> DAG Workflows</a>
+        <a href="queues.html" class="nav-item"><span class="nav-icon">📬</span> Message Queues</a>
+        <a href="events.html" class="nav-item"><span class="nav-icon">📡</span> Event Bus</a>
+        <a href="databases.html" class="nav-item"><span class="nav-icon">💾</span> Databases</a>
+
+        <div class="nav-section">OBSERVABILITY</div>
+        <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Live Telemetry</a>
+        <a href="tracing.html" class="nav-item"><span class="nav-icon">🔍</span> Distributed Tracing</a>
+        <a href="logs.html" class="nav-item"><span class="nav-icon">📜</span> Centralized Logs</a>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📉</span> Analytics & SLOs</a>
+        <a href="network.html" class="nav-item"><span class="nav-icon">🕸️</span> Network Topology</a>
+        <a href="alerts.html" class="nav-item"><span class="nav-icon">🚨</span> Alerts & Incidents</a>
+
+        <div class="nav-section">RELIABILITY & LABS</div>
+        <a href="chaos.html" class="nav-item"><span class="nav-icon">💥</span> Chaos Studio</a>
+        <a href="crdt.html" class="nav-item"><span class="nav-icon">🔄</span> CRDT Studio</a>
+        <a href="sql-runner.html" class="nav-item active"><span class="nav-icon">💻</span> SQL Runner</a>
+        <a href="raft-cluster.html" class="nav-item"><span class="nav-icon">👑</span> Raft Cluster</a>
+        <a href="users.html" class="nav-item"><span class="nav-icon">👥</span> Users & RBAC</a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Cluster Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-status-pill online">
+          <span class="status-dot"></span> Cluster Healthy
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Distributed SQL Execution Console</h1>
+          <p class="header-subtitle">Execute cross-service relational queries with distributed joins, index scans, and AST inspection</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-execute-sql" class="btn btn-primary">⚡ Execute Query (Ctrl+Enter)</button>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- SQL Editor Card -->
+        <div class="card mb-4">
+          <div class="card-header flex-between">
+            <h3>SQL Query Editor</h3>
+            <div class="quick-examples">
+              <button class="btn btn-sm btn-outline btn-example" data-sql="SELECT id, name, status, errorCount FROM services WHERE errorCount > 0 LIMIT 10;">Errors Query</button>
+              <button class="btn btn-sm btn-outline btn-example" data-sql="SELECT id, title, priority, status FROM tasks WHERE priority = 'CRITICAL' LIMIT 5;">Critical Tasks</button>
+              <button class="btn btn-sm btn-outline btn-example" data-sql="SELECT id, username, email, role FROM users LIMIT 10;">All Users</button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <textarea id="sql-query-input" class="code-editor" style="width: 100%; height: 130px; font-family: monospace; background: #0f172a; color: #38bdf8; border: none; padding: 14px; resize: vertical; font-size: 14px;">SELECT id, title, priority, status FROM tasks LIMIT 10;</textarea>
+          </div>
+        </div>
+
+        <!-- Query Execution Plan & Results -->
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3>Query Results</h3>
+            <span id="query-exec-stats" class="badge badge-success">0 Rows (0.42ms)</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+              <table class="table table-striped" id="sql-results-table">
+                <thead id="sql-results-thead">
+                  <!-- Populated by JS -->
+                </thead>
+                <tbody id="sql-results-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/sql-runner.js"></script>
+</body>
+</html>
