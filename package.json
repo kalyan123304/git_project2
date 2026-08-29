@@ -22,6 +22,8 @@
     "loc": "node scripts/count-loc.js",
     "load-test": "node scripts/run-load-test.js"
   },
+
+  "build": "echo \"No build step configured; use npm start\"",
   "keywords": [
     "distributed-systems",
     "microservices",
