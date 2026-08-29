@@ -24,6 +24,13 @@ async function runAllTests() {
       require(unitRunner);
     }
 
+    // 2. Run Chaos Tests
+    console.log('\n▶ EXECUTING SUITE 2: Chaos & Resilience Tests');
+    const chaosRunner = path.resolve(__dirname, '../tests/chaos/index.js');
+    if (fs.existsSync(chaosRunner)) {
+      require(chaosRunner);
+    }
+
     const duration = Date.now() - startTime;
     console.log('\n' + '='.repeat(70));
     console.log(`  🎉 ALL TEST SUITES PASSED IN ${duration}ms!`);
